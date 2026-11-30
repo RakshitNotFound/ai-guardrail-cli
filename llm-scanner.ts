@@ -1,13 +1,15 @@
-// llm-scanner.ts
 import OpenAI from 'openai';
 import * as fs from 'fs';
+import * as dotenv from 'dotenv'; // <-- Add this
 
-// DeepSeek uses the OpenAI library format
+dotenv.config(); // <-- Add this to load the .env file
+
 const deepseek = new OpenAI({
   apiKey: process.env.DEEPSEEK_API_KEY || 'YOUR_DEEPSEEK_API_KEY_HERE',
   baseURL: 'https://api.deepseek.com/v1', 
 });
 
+// ... rest of the code stays exactly the same
 export async function llmScanFile(filePath: string) {
   const sourceCode = fs.readFileSync(filePath, 'utf8');
   console.log(`\n🤖 Running DeepSeek LLM Semantic Review on ${filePath}...`);
